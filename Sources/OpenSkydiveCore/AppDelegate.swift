@@ -1,13 +1,14 @@
 import AppKit
 import CoreGraphics
 
-final class AppDelegate: NSObject, NSApplicationDelegate {
+public final class AppDelegate: NSObject, NSApplicationDelegate {
+    public override init() { super.init() }
     private let menuBar = MenuBarController()
     private let hotkey = HotkeyManager()
     private let controlBar = ControlBarController()
     private let session = SessionController()
 
-    func applicationDidFinishLaunching(_ notification: Notification) {
+    public func applicationDidFinishLaunching(_ notification: Notification) {
         menuBar.onToggleSession = { [weak self] in self?.toggleSession() }
         menuBar.onOpenSettings = { [weak self] in self?.openSettings() }
         menuBar.onQuit = { NSApp.terminate(nil) }
@@ -27,7 +28,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         controlBar.show()
     }
 
-    func applicationWillTerminate(_ notification: Notification) {
+    public func applicationWillTerminate(_ notification: Notification) {
         session.stop()
         hotkey.uninstall()
     }
