@@ -48,6 +48,8 @@ final class SessionController {
             return
         }
 
+        capture.targetWidth = CGFloat(config.captureWidth)
+        capture.fps = config.fps
         capture.start()
         let client = OpenAIClient(baseURL: config.baseURL, apiKey: apiKey, model: config.model)
 

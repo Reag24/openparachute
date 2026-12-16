@@ -36,6 +36,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
         hotkey.install()
         escDetector.install()
         controlBar.show()
+        PermissionOnboardingController.shared.showIfNeeded()
     }
 
     public func applicationWillTerminate(_ notification: Notification) {

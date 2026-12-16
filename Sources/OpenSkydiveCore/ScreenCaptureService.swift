@@ -18,13 +18,15 @@ final class ScreenCaptureService: NSObject, SCStreamOutput {
     private(set) var isCapturing = false
     private(set) var capturedPixelSize = CGSize.zero
 
-    let targetWidth: CGFloat
+    var targetWidth: CGFloat
+    var fps: Int
     let jpegQuality: CGFloat
 
     var onFrame: ((Data) -> Void)?
 
-    init(targetWidth: CGFloat = 1280, jpegQuality: CGFloat = 0.6) {
+    init(targetWidth: CGFloat = 1280, fps: Int = 4, jpegQuality: CGFloat = 0.6) {
         self.targetWidth = targetWidth
+        self.fps = max(1, fps)
         self.jpegQuality = jpegQuality
         super.init()
     }
@@ -79,7 +81,7 @@ final class ScreenCaptureService: NSObject, SCStreamOutput {
         let config = SCStreamConfiguration()
         config.width = Int(display.width)
         config.height = Int(display.height)
-        config.minimumFrameInterval = CMTime(value: 1, timescale: 4)
+        config.minimumFrameInterval = CMTime(value: 1, timescale: Int32(fps))
         config.queueDepth = 5
         config.pixelFormat = kCVPixelFormatType_32BGRA
         config.showsCursor = true
