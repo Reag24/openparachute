@@ -1,0 +1,23 @@
+name: build
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build and run tests (swiftc)
+        run: ./scripts/build.sh
+
+      - name: Package OpenSkydive.app
+        run: ./scripts/make_app.sh
+
+      - name: Upload app bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: OpenSkydive.app
+          path: build/OpenSkydive.app
