@@ -7,6 +7,7 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
     private let hotkey = HotkeyManager()
     private let controlBar = ControlBarController()
     private let session = SessionController()
+    private let escDetector = EscDetector()
 
     public func applicationDidFinishLaunching(_ notification: Notification) {
         menuBar.onToggleSession = { [weak self] in self?.toggleSession() }
@@ -18,19 +19,29 @@ public final class AppDelegate: NSObject, NSApplicationDelegate {
 
         hotkey.onHotkey = { [weak self] in self?.toggleSession() }
 
+        escDetector.onDoubleEsc = { [weak self] in self?.stopSession() }
+
         session.onStatusChange = { [weak self] text in
             self?.controlBar.setStatus(text)
             self?.menuBar.setStatus(text)
         }
+        session.onCostChange = { [weak self] text in
+            self?.controlBar.setCost(text)
+        }
+        session.onFinished = { [weak self] in
+            self?.stopSession()
+        }
 
         menuBar.setup()
         hotkey.install()
+        escDetector.install()
         controlBar.show()
     }
 
     public func applicationWillTerminate(_ notification: Notification) {
         session.stop()
         hotkey.uninstall()
+        escDetector.uninstall()
     }
 
     private func toggleSession() {
